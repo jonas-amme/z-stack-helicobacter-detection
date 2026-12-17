@@ -14,8 +14,8 @@ dependencies = [
     "scipy>=1.10",
     "PyYAML>=6.0",
     "tqdm",
-    "torch>=2.4",
-    "torchvision>=0.19",
+    "torch>=2.4,<2.8",
+    "torchvision>=0.19,<0.23",
     "lightning>=2.4",
     "torchmetrics>=1.4",
     "faster-coco-eval>=1.6",   # COCO backend of the torchmetrics mAP
@@ -26,7 +26,9 @@ dependencies = [
 
 [project.optional-dependencies]
 wandb = ["wandb"]
-test = ["pytest"]
+
+[dependency-groups]
+dev = ["pytest"]
 
 [tool.setuptools.packages.find]
 include = ["helicobacter*"]
@@ -34,3 +36,13 @@ include = ["helicobacter*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+# CUDA 12.6 wheels (run on any CUDA 12.x driver >= 525); PyPI's default torch is built for CUDA 13
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
